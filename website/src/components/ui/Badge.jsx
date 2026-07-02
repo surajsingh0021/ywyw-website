@@ -7,9 +7,9 @@ const tones = {
   neutral: "bg-surface-alt text-bark-700 border-line",
   blue: "bg-primary/10 text-primary border-primary/20",
   green: "bg-secondary/15 text-bark-700 border-secondary/30",
-  clay: "bg-accent/12 text-accent border-accent/25",
-  success: "bg-success/12 text-success border-success/25",
-  warning: "bg-warning/14 text-bark-700 border-warning/30",
+  clay: "bg-accent/10 text-accent-deep border-accent/25",
+  success: "bg-success/10 text-success border-success/25",
+  warning: "bg-warning/10 text-bark-700 border-warning/30",
   info: "bg-info/10 text-info border-info/25",
 };
 

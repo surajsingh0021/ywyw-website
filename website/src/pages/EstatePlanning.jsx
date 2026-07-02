@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import PageHeader from "../components/common/PageHeader";
 import Section, { SectionHead } from "../components/ui/Section";
 import Card from "../components/ui/Card";
@@ -8,24 +9,31 @@ import Icon from "../components/ui/Icon";
 import IconTile from "../components/ui/IconTile";
 import Img from "../components/ui/Img";
 import Tabs from "../components/ui/Tabs";
-import Alert from "../components/ui/Alert";
 import Reveal from "../components/motion/Reveal";
 import { Stagger, StaggerItem } from "../components/motion/Stagger";
 import CtaBand from "../components/common/CtaBand";
 import { estateTopics, steps } from "../data/content";
+import { paths, getProduct } from "../data/products";
 import { IMG } from "../data/images";
 
+/*
+  Estate Planning — two calm modes:
+  ① the Learning Path ("Choose your path" grid → explainer → webinar → package)
+  ② the topic explorer (free educational tabs).
+  Everything educational; buying is self-selected and never gated behind a webinar.
+*/
 export default function EstatePlanning() {
   const [active, setActive] = useState(estateTopics[0].id);
   const topic = estateTopics.find((t) => t.id === active);
+  const topicProduct = getProduct(topic.productId);
 
   return (
     <>
       <PageHeader
         eyebrow="Estate planning, explained"
-        title="The plain-English guide to wills, trusts, and more"
-        mark="plain-English"
-        intro="No legalese, no pressure — just clear explainers so you understand the words and the choices. Everything here is educational; nothing here is advice."
+        title="Wills, trusts, and more — explained clearly"
+        mark="explained clearly"
+        intro="No legalese, no pressure — calm explainers so you understand the words and the choices. Pick a path below, or browse topic by topic. Everything here is educational; nothing here is advice."
         aside={
           <div className="relative">
             <Img {...IMG.estateHome} caption="a warm family home" className="aspect-[4/3] w-full" shadow="shadow-warm-xl" rounded="rounded-xl" />
@@ -35,7 +43,57 @@ export default function EstatePlanning() {
       >
         <Badge tone="blue" icon="book">Free to read</Badge>
         <Badge tone="green" icon="shield">Educational only</Badge>
+        <Badge tone="clay" icon="tag">Packages open to all</Badge>
       </PageHeader>
+
+      {/* ---------- CHOOSE YOUR PATH — the six-card entry ---------- */}
+      <Section>
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <SectionHead
+            eyebrow="Choose your path"
+            title="Six calm paths — pick the one that sounds like your family"
+            intro="Each path is three steps: learn the basics, hear it live in a free webinar, then see the matching package. Go in order, or skip straight to what you need."
+          />
+          <Button to="/products" variant="outline" icon="arrowRight" className="shrink-0">
+            Or browse all packages
+          </Button>
+        </div>
+
+        <Stagger className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {paths.map((path) => {
+            const product = getProduct(path.productId);
+            return (
+              <StaggerItem key={path.id} className="h-full">
+                <Link
+                  to={`/estate-planning/path/${path.id}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-line/70 bg-surface shadow-warm transition duration-brand ease-brand hover:shadow-[var(--shadow-hover)] hover:-translate-y-1"
+                  aria-label={`${path.title} — a three-step learning path`}
+                >
+                  <div className="relative">
+                    <Img {...path.img} alt={path.img.alt} caption={path.title} className="aspect-[16/9] w-full" rounded="rounded-none" shadow="" />
+                    <span className="absolute left-4 top-4">
+                      <IconTile name={path.icon} tone="blue" size="md" />
+                    </span>
+                  </div>
+                  <span className="flex flex-1 flex-col gap-3 p-6">
+                    <span className="font-display text-h3 font-500 leading-tight text-ink">{path.title}</span>
+                    <span className="text-body text-bark-600">{path.blurb}</span>
+                    <span className="mt-auto flex items-center justify-between border-t border-line pt-4">
+                      <span className="text-small text-bark-600">
+                        Pairs with <span className="font-700 text-bark-700">{product.name}</span> · {product.priceDisplay}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-button font-700 text-primary transition-colors duration-brand ease-brand group-hover:text-primary-hover">
+                        Start
+                        <Icon name="arrowRight" size={16} className="transition-transform duration-brand ease-brand group-hover:translate-x-1" />
+                      </span>
+                    </span>
+                  </span>
+                </Link>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
+      </Section>
 
       {/* Quick orientation: the journey, restated briefly */}
       <Section tone="alt" pad="tight">
@@ -65,7 +123,7 @@ export default function EstatePlanning() {
         <div className="mt-10">
           <Tabs
             ariaLabel="Estate planning topics"
-            tabs={estateTopics.map((t) => ({ id: t.id, label: t.title.split(",")[0].split(" ").slice(0, 2).join(" ") }))}
+            tabs={estateTopics.map((t) => ({ id: t.id, label: t.shortLabel }))}
             value={active}
             onChange={setActive}
           />
@@ -77,10 +135,15 @@ export default function EstatePlanning() {
               <IconTile name={topic.icon} tone="blue" size="xl" />
               <h3 className="font-display text-h2 font-500">{topic.title}</h3>
               <p className="measure text-lead text-muted">{topic.summary}</p>
-              <div className="mt-2">
+              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
                 <Button to="/webinars" icon="arrowRight">
                   Find a webinar on this
                 </Button>
+                {topicProduct && (
+                  <Button to={`/products/${topicProduct.id}`} variant="outline">
+                    See the matching package
+                  </Button>
+                )}
               </div>
             </div>
             <div className="flex flex-col gap-4">
@@ -100,6 +163,15 @@ export default function EstatePlanning() {
                   <Icon name="play" size={16} className="text-primary" />
                   Related webinar: <span className="font-700">{topic.webinar}</span>
                 </p>
+                {topicProduct && (
+                  <p className="mt-2 flex items-center gap-2 text-small text-bark-700">
+                    <Icon name="tag" size={16} className="text-accent" />
+                    Matching package:{" "}
+                    <Link to={`/products/${topicProduct.id}`} className="font-700 text-primary hover:text-primary-hover">
+                      {topicProduct.name} · {topicProduct.priceDisplay}
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -134,19 +206,12 @@ export default function EstatePlanning() {
           ))}
         </Stagger>
 
-        <Reveal className="mt-10">
-          <Alert tone="info" title="A gentle reminder">
-            These explainers describe how things generally work. They aren't legal, tax, or investment advice,
-            and they don't recommend a specific plan for your situation. For your questions, a free webinar or
-            a 1-on-1 session is the right next step.
-          </Alert>
-        </Reveal>
       </Section>
 
       <CtaBand
         eyebrow="Ready to hear it live?"
         title="See it explained in a free webinar"
-        body="Reading is a great start. A webinar lets you ask questions and hear it in plain English from a real educator."
+        body="Reading is a great start. A webinar lets you ask questions and hear it explained out loud by a real educator."
         image={IMG.learning}
       />
     </>

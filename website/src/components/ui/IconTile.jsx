@@ -6,8 +6,8 @@ import Icon from "./Icon";
 */
 const tones = {
   blue: "bg-primary/10 text-primary ring-primary/15",
-  green: "bg-secondary/16 text-secondary ring-secondary/20",
-  clay: "bg-accent/14 text-accent ring-accent/20",
+  green: "bg-secondary/15 text-secondary ring-secondary/20",
+  clay: "bg-accent/15 text-accent ring-accent/20",
   cream: "bg-cream-50/10 text-secondary ring-cream-50/15", // for dark sections
 };
 

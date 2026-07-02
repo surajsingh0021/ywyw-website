@@ -11,41 +11,14 @@ import { CardSkeleton } from "../components/ui/Skeleton";
 import { Input } from "../components/ui/Field";
 import Img from "../components/ui/Img";
 import IconTile from "../components/ui/IconTile";
+import { ChipRow } from "../components/ui/Chip";
 import { Stagger, StaggerItem } from "../components/motion/Stagger";
-import { webinars, TOPICS, LANGUAGES, DATE_RANGES } from "../data/webinars";
+import { webinars, TOPICS, LANGUAGES, DATE_RANGES, STATUSES } from "../data/webinars";
 import { IMG } from "../data/images";
-
-/* A small calm filter group (chips). Active carried by colour + weight + fill, not colour alone. */
-function FilterRow({ label, options, value, onChange }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <span className="text-small font-700 text-bark-700">{label}</span>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => {
-          const active = o.id === value;
-          return (
-            <button
-              key={o.id}
-              onClick={() => onChange(o.id)}
-              aria-pressed={active}
-              className={[
-                "min-h-11 rounded-pill border px-4 py-2 text-small font-700 transition-colors duration-brand ease-brand cursor-pointer",
-                active
-                  ? "border-primary bg-primary text-primary-ink"
-                  : "border-line bg-surface text-bark-700 hover:border-primary hover:text-primary",
-              ].join(" ")}
-            >
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 export default function Webinars() {
   const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState("all");
   const [topic, setTopic] = useState("all");
   const [language, setLanguage] = useState("all");
   const [range, setRange] = useState("all");
@@ -60,6 +33,7 @@ export default function Webinars() {
 
   const filtered = useMemo(() => {
     return webinars.filter((w) => {
+      const okStatus = status === "all" || w.status === status;
       const okTopic = topic === "all" || w.topic === topic;
       const okLang = language === "all" || w.language === language;
       const okRange = range === "all" || w.range === range || (range === "month" && w.range === "week");
@@ -67,26 +41,29 @@ export default function Webinars() {
         !query.trim() ||
         w.title.toLowerCase().includes(query.toLowerCase()) ||
         w.blurb.toLowerCase().includes(query.toLowerCase());
-      return okTopic && okLang && okRange && okQuery;
+      return okStatus && okTopic && okLang && okRange && okQuery;
     });
-  }, [topic, language, range, query]);
+  }, [status, topic, language, range, query]);
 
   const clearAll = () => {
+    setStatus("all");
     setTopic("all");
     setLanguage("all");
     setRange("all");
     setQuery("");
   };
 
-  const hasFilters = topic !== "all" || language !== "all" || range !== "all" || query.trim();
+  const hasFilters = status !== "all" || topic !== "all" || language !== "all" || range !== "all" || query.trim();
+  const isReplay = reserved?.status === "completed";
+  const isLive = reserved?.status === "live";
 
   return (
     <>
       <PageHeader
         eyebrow="Free webinars"
-        title="Learn estate planning, in plain English"
-        mark="in plain English"
-        intro="Every webinar is free and led by a real educator. Come with questions, leave with clarity — no commitment to do anything next."
+        title="Learn estate planning, without the jargon"
+        mark="without the jargon"
+        intro="Every webinar is free and led by a real educator. Come with questions, leave with clarity — no commitment to do anything next. Past sessions stay free to replay."
         aside={
           <div className="relative">
             <Img {...IMG.learning} caption="learning together" className="aspect-[4/3] w-full" shadow="shadow-warm-xl" rounded="rounded-xl" />
@@ -100,8 +77,11 @@ export default function Webinars() {
       </PageHeader>
 
       <Section pad="default">
+        {/* Status filter — the quick row, above the detailed filters */}
+        <ChipRow label="Show" options={STATUSES} value={status} onChange={setStatus} />
+
         {/* Filters */}
-        <div className="rounded-lg border border-line bg-surface-alt/60 p-6 md:p-8">
+        <div className="mt-8 rounded-lg border border-line bg-surface-alt/60 p-6 md:p-8">
           <div className="mb-6 max-w-md">
             <Input
               label="Search webinars"
@@ -112,9 +92,9 @@ export default function Webinars() {
             />
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            <FilterRow label="Topic" options={TOPICS} value={topic} onChange={setTopic} />
-            <FilterRow label="When" options={DATE_RANGES} value={range} onChange={setRange} />
-            <FilterRow label="Language" options={LANGUAGES} value={language} onChange={setLanguage} />
+            <ChipRow label="Topic" options={TOPICS} value={topic} onChange={setTopic} />
+            <ChipRow label="When" options={DATE_RANGES} value={range} onChange={setRange} />
+            <ChipRow label="Language" options={LANGUAGES} value={language} onChange={setLanguage} />
           </div>
           {hasFilters && (
             <div className="mt-6 flex items-center gap-3">
@@ -166,22 +146,20 @@ export default function Webinars() {
         </div>
       </Section>
 
-      {/* Closing reassurance */}
-      <Section tone="alt" pad="tight">
-        <Alert tone="info" title="A note on what these are">
-          Webinars are educational. They explain how things work in plain English — they don't give you legal,
-          tax, or investment advice, and no one will tell you which plan is right for you. When you're ready,
-          a real person can guide you one-on-one.
-        </Alert>
-      </Section>
-
-      {/* Reserve confirmation (mock) */}
-      <Modal open={!!reserved} onClose={() => setReserved(null)} title="Your seat is reserved">
+      {/* Reserve / replay confirmation (mock) */}
+      <Modal
+        open={!!reserved}
+        onClose={() => setReserved(null)}
+        title={isReplay ? "Your replay is ready" : isLive ? "Joining the live session" : "Your seat is reserved"}
+      >
         {reserved && (
           <div className="flex flex-col gap-4">
-            <Alert tone="success" title="You're all set — no payment needed">
-              We've saved you a free seat. A calm reminder will arrive before it starts. (This is a prototype —
-              no email is actually sent.)
+            <Alert tone="success" title={isReplay ? "Free to watch, anytime" : "You're all set — no payment needed"}>
+              {isReplay
+                ? "On the real site the replay would start here, free, at your pace. (This is a prototype — no video is loaded.)"
+                : isLive
+                  ? "On the real site you'd join the room right now. (This is a prototype — no session is actually joined.)"
+                  : "We've saved you a free seat. A calm reminder will arrive before it starts. (This is a prototype — no email is actually sent.)"}
             </Alert>
             <div className="rounded-md border border-line bg-surface-alt/60 p-4">
               <p className="font-display text-h4 font-600">{reserved.title}</p>

@@ -5,10 +5,10 @@ import Icon from "./Icon";
   Meaning paired with an icon + text, never colour alone.
 */
 const tones = {
-  info: { wrap: "bg-info/8 border-info/30 text-bark-700", icon: "info", iconColor: "text-info" },
+  info: { wrap: "bg-info/10 border-info/30 text-bark-700", icon: "info", iconColor: "text-info" },
   success: { wrap: "bg-success/10 border-success/30 text-bark-700", icon: "checkCircle", iconColor: "text-success" },
-  warning: { wrap: "bg-warning/12 border-warning/35 text-bark-700", icon: "alert", iconColor: "text-warning" },
-  error: { wrap: "bg-error/8 border-error/30 text-bark-700", icon: "alert", iconColor: "text-error" },
+  warning: { wrap: "bg-warning/10 border-warning/35 text-bark-700", icon: "alert", iconColor: "text-warning" },
+  error: { wrap: "bg-error/10 border-error/30 text-bark-700", icon: "alert", iconColor: "text-error" },
 };
 
 export default function Alert({ tone = "info", title, children, className = "" }) {

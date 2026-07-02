@@ -1,6 +1,7 @@
 /*
   Mock webinar data — front-end prototype only. All free (the lead magnet).
   No invented attendance stats. Hosts are placeholder educators.
+  Status states: "scheduled" (upcoming) · "live" (happening now) · "completed" (replay available).
 */
 export const TOPICS = [
   { id: "all", label: "All topics" },
@@ -8,6 +9,8 @@ export const TOPICS = [
   { id: "trusts", label: "Trust basics" },
   { id: "guardianship", label: "Guardianship" },
   { id: "probate", label: "Avoiding probate" },
+  { id: "healthcare", label: "Health care documents" },
+  { id: "poa", label: "Financial POA" },
   { id: "family", label: "Family conversations" },
 ];
 
@@ -23,10 +26,41 @@ export const DATE_RANGES = [
   { id: "month", label: "This month" },
 ];
 
+export const STATUSES = [
+  { id: "all", label: "All" },
+  { id: "scheduled", label: "Upcoming" },
+  { id: "live", label: "Live" },
+  { id: "completed", label: "Past" },
+];
+
+// Calm status chip styling lives with the data so every page renders it the same way.
+export const STATUS_META = {
+  scheduled: { label: "Scheduled", tone: "blue", icon: "calendar" },
+  live: { label: "Live now", tone: "clay", icon: "play" },
+  completed: { label: "Completed", tone: "neutral", icon: "replay" },
+};
+
 export const webinars = [
   {
+    id: "w-live",
+    title: "Estate planning questions, answered live",
+    topic: "family",
+    topicLabel: "Family conversations",
+    host: "Maya R., estate-planning educator",
+    date: "Thu, Jul 2, 2026",
+    time: "Now",
+    durationMin: 45,
+    language: "en",
+    languageLabel: "English",
+    seatsNote: "Join in progress",
+    range: "week",
+    status: "live",
+    blurb:
+      "A relaxed open session happening right now — bring any question about wills, trusts, or where to begin. Educational only.",
+  },
+  {
     id: "w1",
-    title: "Wills 101: what a will does, in plain English",
+    title: "Wills 101: what a will actually does",
     topic: "wills",
     topicLabel: "Wills 101",
     host: "Maya R., estate-planning educator",
@@ -37,6 +71,7 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Open seats",
     range: "week",
+    status: "scheduled",
     blurb:
       "A calm walk-through of what a will is, what it covers, and the words you'll hear — so nothing feels like a foreign language.",
   },
@@ -53,6 +88,7 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Open seats",
     range: "week",
+    status: "scheduled",
     blurb:
       "We explain the difference between a will and a trust in everyday terms. Educational only — we won't tell you which to choose.",
   },
@@ -69,6 +105,7 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Open seats",
     range: "month",
+    status: "scheduled",
     blurb:
       "For new parents: how guardianship works, what to think through, and how to put your wishes in writing — without the worry.",
   },
@@ -85,6 +122,7 @@ export const webinars = [
     languageLabel: "Spanish",
     seatsNote: "Open seats",
     range: "month",
+    status: "scheduled",
     blurb:
       "Un seminario tranquilo, en español claro: qué es un testamento y cómo empezar. Solo educación — nunca consejo personal.",
   },
@@ -101,8 +139,26 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Filling up",
     range: "month",
+    status: "scheduled",
     blurb:
-      "Probate explained plainly: what the word means, what the process looks like, and the questions worth bringing to a webinar.",
+      "Probate explained simply: what the word means, what the process looks like, and the questions worth bringing to a webinar.",
+  },
+  {
+    id: "w9",
+    title: "Health care documents, calmly explained",
+    topic: "healthcare",
+    topicLabel: "Health care documents",
+    host: "Priya S., family educator",
+    date: "Mon, Jul 21, 2026",
+    time: "6:00 PM ET",
+    durationMin: 45,
+    language: "en",
+    languageLabel: "English",
+    seatsNote: "Open seats",
+    range: "month",
+    status: "scheduled",
+    blurb:
+      "Living wills and health care powers of attorney — what each document records, and the conversations that make them easier.",
   },
   {
     id: "w6",
@@ -117,6 +173,7 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Open seats",
     range: "month",
+    status: "scheduled",
     blurb:
       "How to bring up estate planning with the people you love — warmly, without making it heavy. Practical phrases included.",
   },
@@ -133,8 +190,26 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Open seats",
     range: "month",
+    status: "scheduled",
     blurb:
       "Trustee, beneficiary, grantor — we translate the vocabulary so a trust stops sounding like legalese.",
+  },
+  {
+    id: "w10",
+    title: "Financial power of attorney: what it covers",
+    topic: "poa",
+    topicLabel: "Financial POA",
+    host: "Daniel K., estate-planning educator",
+    date: "Fri, Jul 25, 2026",
+    time: "1:00 PM ET",
+    durationMin: 45,
+    language: "en",
+    languageLabel: "English",
+    seatsNote: "Open seats",
+    range: "month",
+    status: "scheduled",
+    blurb:
+      "Agent, principal, durable — the words behind a financial power of attorney, translated into everyday language.",
   },
   {
     id: "w8",
@@ -149,7 +224,43 @@ export const webinars = [
     languageLabel: "English",
     seatsNote: "Open seats",
     range: "month",
+    status: "scheduled",
     blurb:
       "For families near or in retirement: a calm overview of the pieces of an estate plan and how they fit together.",
+  },
+  // Past sessions — replays stay free and open.
+  {
+    id: "wp1",
+    title: "Getting started: your first hour of estate planning",
+    topic: "wills",
+    topicLabel: "Wills 101",
+    host: "Maya R., estate-planning educator",
+    date: "Tue, Jun 17, 2026",
+    time: "6:00 PM ET",
+    durationMin: 45,
+    language: "en",
+    languageLabel: "English",
+    seatsNote: "Replay available",
+    range: "all",
+    status: "completed",
+    blurb:
+      "Where families usually begin, the words worth knowing, and what a calm first step looks like. Watch anytime.",
+  },
+  {
+    id: "wp2",
+    title: "Trusts, translated: a gentle introduction",
+    topic: "trusts",
+    topicLabel: "Trust basics",
+    host: "Daniel K., estate-planning educator",
+    date: "Wed, Jun 25, 2026",
+    time: "12:00 PM ET",
+    durationMin: 45,
+    language: "en",
+    languageLabel: "English",
+    seatsNote: "Replay available",
+    range: "all",
+    status: "completed",
+    blurb:
+      "A recorded session covering what a trust is and the vocabulary around it — at replay pace, pause whenever you like.",
   },
 ];

@@ -7,7 +7,8 @@ const tones = {
   alt: "bg-paper-alt",
   surface: "bg-surface",
   // Warm, layered dark band (not a flat brown slab) — soft top warmth + depth.
-  ink: "bg-bark-800 text-cream-50 bg-[radial-gradient(120%_90%_at_15%_0%,rgba(192,123,63,.16)_0%,rgba(192,123,63,0)_45%),radial-gradient(100%_80%_at_100%_100%,rgba(110,156,126,.12)_0%,rgba(110,156,126,0)_50%)]",
+  // Uses accent/secondary variables so the wash stays warm in both themes.
+  ink: "bg-bark-800 text-cream-50 bg-[radial-gradient(120%_90%_at_15%_0%,rgb(var(--c-accent)/.16)_0%,rgb(var(--c-accent)/0)_45%),radial-gradient(100%_80%_at_100%_100%,rgb(var(--c-secondary)/.12)_0%,rgb(var(--c-secondary)/0)_50%)]",
 };
 
 const pads = {

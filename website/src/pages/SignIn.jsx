@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Logo from "../components/ui/Logo";
 import Button from "../components/ui/Button";
@@ -58,7 +58,7 @@ function OtpInput({ value, onChange, error }) {
             onKeyDown={(e) => onKey(i, e)}
             className={[
               "h-14 w-full min-w-0 rounded-md border bg-surface text-center text-h3 font-700 text-ink",
-              "transition-colors duration-brand ease-brand focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgba(47,110,143,.22)]",
+              "transition-colors duration-brand ease-brand focus:outline-none focus:border-primary focus:shadow-[0_0_0_3px_rgb(var(--c-primary)/0.22)]",
               error ? "border-error" : "border-line",
             ].join(" ")}
           />
@@ -75,7 +75,9 @@ function OtpInput({ value, onChange, error }) {
 
 export default function SignIn() {
   const reduce = useReducedMotion();
-  const [mode, setMode] = useState("signin"); // signin | signup | otp | forgot | forgot-sent | done
+  const [params] = useSearchParams();
+  // signin | signup | otp | forgot | forgot-sent | done — ?mode=signup lands on Create account
+  const [mode, setMode] = useState(params.get("mode") === "signup" ? "signup" : "signin");
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [otp, setOtp] = useState("");
   const [errors, setErrors] = useState({});
@@ -379,7 +381,7 @@ export default function SignIn() {
                   transition={brandTransition}
                   className="flex flex-col items-center gap-5 text-center"
                 >
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-success/12 text-success">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success">
                     <Icon name="checkCircle" size={34} />
                   </span>
                   <h2 className="font-display text-h2 font-500">You're signed in</h2>

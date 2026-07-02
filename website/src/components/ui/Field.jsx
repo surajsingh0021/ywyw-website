@@ -13,12 +13,12 @@ function fieldClasses({ error, success }) {
     "w-full min-h-11 rounded-md border bg-surface px-4 py-3 text-body text-ink placeholder:text-muted/70 " +
     "transition-colors duration-brand ease-brand focus:outline-none";
   if (error) {
-    return `${baseRing} border-error focus-visible:ring-0 focus:border-error focus:shadow-[0_0_0_3px_rgba(180,84,62,.25)]`;
+    return `${baseRing} border-error focus-visible:ring-0 focus:border-error focus:shadow-[0_0_0_3px_rgb(var(--c-error)/0.25)]`;
   }
   if (success) {
-    return `${baseRing} border-success focus:border-success focus:shadow-[0_0_0_3px_rgba(78,138,91,.22)]`;
+    return `${baseRing} border-success focus:border-success focus:shadow-[0_0_0_3px_rgb(var(--c-success)/0.22)]`;
   }
-  return `${baseRing} border-line hover:border-taupe-400 focus:border-primary focus:shadow-[0_0_0_3px_rgba(47,110,143,.22)]`;
+  return `${baseRing} border-line hover:border-taupe-400 focus:border-primary focus:shadow-[0_0_0_3px_rgb(var(--c-primary)/0.22)]`;
 }
 
 function Helper({ id, error, success, hint }) {

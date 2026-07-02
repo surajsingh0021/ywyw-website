@@ -1,60 +1,77 @@
 /**
  * YWYW — Tailwind config
  * Every value here is a brand token from BRAND_GUIDELINES.html / 00_MASTER_CONTEXT.md (canonical).
+ * Colours are CSS variables (RGB triplets) defined in index.css so the whole system swaps
+ * between the light (warm cream) and dark ("warm dusk") themes — no hard-coded hexes in components.
  * The 4px spacing scale, named colour tokens, and type scale live here so no page can use an off-system value.
  */
+
+// Every colour reads a CSS variable so both themes share one token name.
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
+  darkMode: "class",
   theme: {
-    // Lock the spacing scale to the brand's 4px set — no 17px, no 30px possible.
+    // Lock the spacing scale to the brand's 4px grid — no 17px, no 30px possible.
+    // Rhythm gaps use the documented set (4/8/12/16/24/32/48/64/96/128);
+    // the extra keys are component-size helpers that still land on the grid.
     spacing: {
       0: "0px",
       1: "4px",
       2: "8px",
       3: "12px",
       4: "16px",
+      5: "20px",
       6: "24px",
       8: "32px",
+      9: "36px",
+      10: "40px",
       12: "48px",
+      14: "56px",
       16: "64px",
+      20: "80px",
       24: "96px",
       32: "128px",
-      // a couple of helpers that resolve to scale values
+      // helpers
       px: "1px",
+      1.5: "6px", // micro icon–text gap
+      2.5: "10px", // compact list gap
       11: "44px", // minimum touch target
     },
     extend: {
       colors: {
         // Action / brand
         primary: {
-          DEFAULT: "#2F6E8F", // links, primary CTA
-          hover: "#C07B3F", // signature blue → clay on hover
-          active: "#255A75", // pressed
-          ink: "#FFFFFF", // text on primary
+          DEFAULT: c("primary"), // links, primary CTA
+          hover: c("primary-hover"), // signature blue → clay on hover
+          active: c("primary-active"), // pressed
+          ink: c("primary-ink"), // text on primary
         },
-        accent: "#C07B3F", // clay — seasoning only
-        secondary: "#6E9C7E", // soft green — growth/legacy, secondary actions
+        accent: c("accent"), // clay — seasoning only
+        "accent-deep": c("accent-deep"), // darker clay for SMALL text (eyebrows, chips) — AA on cream
+        secondary: c("secondary"), // soft green — growth/legacy, secondary actions
         // Surfaces
-        bg: "#FBF6EC", // warm cream page background
-        surface: "#FFFFFF", // cards, sheets
-        "surface-alt": "#F6EFE0", // section banding
+        bg: c("bg"), // warm cream page background / deep warm brown in dark
+        surface: c("surface"), // cards, sheets
+        "surface-alt": c("surface-alt"), // section banding
         // Text + structure
-        ink: "#3A2E22", // primary text (never pure black)
-        muted: "#8A7A66", // secondary text, captions
-        line: "#E9DFCB", // hairlines, dividers
+        ink: c("ink"), // primary text (never pure black)
+        muted: c("muted"), // secondary text, captions
+        line: c("line"), // hairlines, dividers
         // Status
-        success: "#4E8A5B",
-        warning: "#C98A2B",
-        error: "#B4543E",
-        info: "#3E7CA8",
-        disabled: "#CFC6B5",
-        overlay: "#281A0C",
-        // Neutral ramp
-        cream: { 50: "#FBF6EC", 100: "#F6EFE0" },
-        sand: { 200: "#E9DFCB", 300: "#D8CBB0" },
-        taupe: { 400: "#B6A788", 500: "#8A7A66" },
-        bark: { 600: "#6A5A47", 700: "#4C4031", 800: "#3A2E22", 900: "#241B12" },
+        success: c("success"),
+        warning: c("warning"),
+        error: c("error"),
+        info: c("info"),
+        disabled: c("disabled"),
+        overlay: c("overlay"),
+        // Neutral ramp (theme-aware: text steps lighten in dark, bands deepen)
+        cream: { 50: c("cream-50"), 100: c("cream-100") },
+        sand: { 200: c("sand-200"), 300: c("sand-300") },
+        taupe: { 400: c("taupe-400"), 500: c("taupe-500") },
+        bark: { 600: c("bark-600"), 700: c("bark-700"), 800: c("bark-800"), 900: c("bark-900") },
       },
       fontFamily: {
         // Fraunces = display/headlines · Nunito Sans = body/UI
@@ -82,17 +99,19 @@ export default {
       },
       boxShadow: {
         // Warm shadows only — never cold grey. Layered for soft afternoon-light depth.
-        soft: "0 6px 18px rgba(58,46,34,.08)",
-        warm: "0 1px 2px rgba(58,46,34,.05), 0 10px 28px rgba(58,46,34,.09)",
-        "warm-lg": "0 2px 6px rgba(58,46,34,.06), 0 22px 50px rgba(58,46,34,.14)",
-        "warm-xl": "0 4px 10px rgba(58,46,34,.07), 0 36px 72px rgba(58,46,34,.18)",
-        md: "0 12px 34px rgba(58,46,34,.12)",
-        lift: "0 16px 40px rgba(58,46,34,.16)",
-        focus: "0 0 0 3px rgba(47,110,143,.45)",
-        "inset-line": "inset 0 0 0 1px rgba(233,223,203,.9)",
+        // Values are variables: warm rgba(58,46,34) in light, deeper warm black in dark.
+        soft: "var(--shadow-soft)",
+        warm: "var(--shadow-warm)",
+        "warm-lg": "var(--shadow-warm-lg)",
+        "warm-xl": "var(--shadow-warm-xl)",
+        md: "var(--shadow-md)",
+        lift: "var(--shadow-lift)",
+        focus: "0 0 0 3px rgb(var(--c-primary) / .45)",
+        "inset-line": "inset 0 0 0 1px rgb(var(--c-line) / .9)",
       },
       maxWidth: {
-        content: "1200px",
+        // Expansive, edge-aware canvas — capped only for ultra-wide monitors.
+        content: "1520px",
         prose: "720px",
         readable: "820px",
       },

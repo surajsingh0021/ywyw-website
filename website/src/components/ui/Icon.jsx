@@ -127,6 +127,33 @@ const paths = {
       <path d="M6.4 6.5C3.8 8 2 12 2 12s3.5 6 10 6c1.6 0 3-.3 4.2-.9M17.6 17.5C20.2 16 22 12 22 12s-3.5-6-10-6c-.7 0-1.3 0-1.9.1" />
     </>
   ),
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />,
+  tag: (
+    <>
+      <path d="M4 4h7l9 9-7 7-9-9z" />
+      <circle cx="8.5" cy="8.5" r="1.4" />
+    </>
+  ),
+  creditCard: (
+    <>
+      <rect x="3" y="6" width="18" height="13" rx="2" />
+      <path d="M3 10h18M7 15h4" />
+    </>
+  ),
+  replay: (
+    <>
+      <path d="M4 5v5h5" />
+      <path d="M4.6 13a8 8 0 1 0 1.7-6L4 10" />
+    </>
+  ),
+  layers: <path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" />,
 };
 
 export default function Icon({ name, className = "", size = 20, strokeWidth = 1.7, ...rest }) {

@@ -18,64 +18,74 @@ const planImg = { will: IMG.willWriting, trust: IMG.trustFamily, estate: IMG.est
 export default function Home() {
   return (
     <>
-      {/* ---------- HERO ---------- */}
-      <section className="relative overflow-hidden bg-paper">
-        {/* soft warm wash, top-right — not a blob, a quiet light */}
-        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-[34rem] w-[34rem] rounded-full bg-accent/[0.07] blur-3xl" />
-        <div className="container-ywyw relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <Reveal className="flex flex-col items-start gap-6">
-            <span className="eyebrow">Estate planning, in plain English</span>
-            <h1 className="font-display text-[2.75rem] font-500 leading-[1.04] tracking-[-0.015em] sm:text-[3.5rem] lg:text-[4.25rem]">
-              Plan your family's future in about{" "}
-              <mark className="clay-mark">45 minutes</mark> — with a real person beside you.
-            </h1>
-            <p className="measure text-lead text-bark-600">
-              Learn first, then decide. We explain wills, trusts, and estate plans the way a calm friend
-              would — no jargon, no four-figure bill, and absolutely no pressure.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button to="/webinars" size="lg" icon="arrowRight">
-                Reserve a free webinar seat
-              </Button>
-              <Button to="/estate-planning" variant="outline" size="lg" iconLeft="play">
-                See how it works
-              </Button>
-            </div>
+      {/* ---------- HERO — full-bleed photograph, text on a solid warm panel ---------- */}
+      <section className="relative min-h-[600px] overflow-hidden md:min-h-[680px]">
+        {/* Edge-to-edge photograph */}
+        <Img
+          {...IMG.heroFamily}
+          caption="real-family photo"
+          className="absolute inset-0 h-full w-full"
+          rounded="rounded-none"
+          shadow=""
+          eager
+        />
+        {/* Gentle warm scrim for depth behind the panel — never a cold black overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-overlay/55 via-overlay/25 to-transparent"
+        />
 
-            {/* Real-educators cluster (no invented numbers) */}
-            <div className="mt-2 flex items-center gap-4">
-              <div className="flex -space-x-3">
-                {IMG.team.slice(0, 3).map((m, i) => (
-                  <img
-                    key={i}
-                    src={m.src}
-                    alt=""
-                    className="h-11 w-11 rounded-full border-2 border-bg object-cover shadow-soft"
-                    loading="lazy"
-                  />
-                ))}
-              </div>
-              <p className="text-small text-bark-600">
-                <span className="font-700 text-ink">Hosted by real educators</span>
-                <br />
-                on every free webinar.
+        <div className="container-ywyw relative flex py-16 md:py-24">
+          {/* Text panel: soft cream in light, warm dark surface in dusk — text always readable */}
+          <Reveal className="w-full max-w-[40rem] rounded-lg border border-line/60 bg-bg p-8 shadow-warm-xl dark:bg-surface md:p-12">
+            <div className="flex flex-col items-start gap-6">
+              <span className="eyebrow">Estate planning, explained clearly</span>
+              <h1 className="font-display text-[2.5rem] font-500 leading-[1.06] tracking-[-0.015em] sm:text-[3rem] lg:text-[3.5rem]">
+                Plan your family's future in about{" "}
+                <mark className="clay-mark">45 minutes</mark> — with a real person beside you.
+              </h1>
+              <p className="measure text-lead text-bark-600">
+                Learn first, then decide. We explain wills, trusts, and estate plans the way a calm friend
+                would — no jargon, no four-figure bill, and absolutely no pressure.
               </p>
+              {/* Two clear paths: learn free, or go straight to the packages. Neither is gated. */}
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button to="/webinars" size="lg" icon="arrowRight">
+                  Reserve a free webinar seat
+                </Button>
+                <Button to="/products" variant="outline" size="lg" iconLeft="tag">
+                  Browse packages &amp; pricing
+                </Button>
+              </div>
+
+              {/* Real-educators cluster (no invented numbers) */}
+              <div className="mt-2 flex items-center gap-4">
+                <div className="flex -space-x-3">
+                  {IMG.team.slice(0, 3).map((m, i) => (
+                    <img
+                      key={i}
+                      src={m.src}
+                      alt=""
+                      className="h-11 w-11 rounded-full border-2 border-bg object-cover shadow-soft dark:border-surface"
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+                <p className="text-small text-bark-600">
+                  <span className="font-700 text-ink">Hosted by real educators</span>
+                  <br />
+                  on every free webinar.
+                </p>
+              </div>
             </div>
           </Reveal>
 
-          {/* Hero image with refined floating trust element */}
-          <Reveal delay={0.1} className="relative">
-            <Img
-              {...IMG.heroFamily}
-              caption="real-family photo"
-              className="aspect-[4/5] w-full"
-              shadow="shadow-warm-xl"
-              rounded="rounded-xl"
-            />
-            {/* thin clay frame accent, offset behind */}
-            <div aria-hidden="true" className="absolute -bottom-3 -right-3 -z-10 h-full w-full rounded-xl border border-accent/30" />
-            {/* floating trust chip — solid surface (no glass) */}
-            <div className="absolute -bottom-6 -left-3 flex max-w-[16rem] items-center gap-3 rounded-lg border border-line bg-surface p-4 shadow-warm-lg sm:-left-6">
+          {/* Floating trust chip — solid surface, readable over the photo */}
+          <Reveal
+            delay={0.15}
+            className="absolute bottom-6 right-6 hidden max-w-[16rem] lg:block xl:right-24"
+          >
+            <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-4 shadow-warm-lg">
               <IconTile name="checkCircle" tone="green" size="md" />
               <div>
                 <p className="text-small font-800 text-ink">Learn first. Decide later.</p>
@@ -140,6 +150,13 @@ export default function Home() {
                     <h3 className="font-display text-h3 font-500">{s.title}</h3>
                   </div>
                   <p className="text-body text-bark-600 md:max-w-[15rem]">{s.body}</p>
+                  <Link
+                    to={s.to}
+                    className="group mt-3 inline-flex min-h-11 items-center gap-1.5 text-button font-700 text-primary transition-colors duration-brand ease-brand hover:text-primary-hover"
+                  >
+                    {s.linkLabel}
+                    <Icon name="arrowRight" size={16} className="transition-transform duration-brand ease-brand group-hover:translate-x-1" />
+                  </Link>
                 </div>
               </li>
             ))}
@@ -178,12 +195,6 @@ export default function Home() {
             );
           })}
         </div>
-        <Reveal className="mt-16">
-          <p className="flex items-center gap-2 text-small text-bark-600">
-            <Icon name="info" size={16} className="text-info" />
-            Educational only. We never tell you which option is right for you — we explain, you decide.
-          </p>
-        </Reveal>
       </Section>
 
       {/* ---------- FULL-BLEED GOLDEN-HOUR MOMENT ---------- */}
@@ -266,8 +277,8 @@ export default function Home() {
               <div className="flex flex-col gap-1">
                 <h3 className="font-display text-h3 font-500">Built to be trusted, and easy to read</h3>
                 <p className="measure text-body text-bark-600">
-                  Large, comfortable text. Clear focus for keyboard users. Plain words, calm pace. We're an
-                  educational service — not a law firm — and we'll always tell you so.
+                  Large, comfortable text. Clear focus for keyboard users. Plain words and a calm pace —
+                  designed for real families reading on real phones.
                 </p>
               </div>
             </div>

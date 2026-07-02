@@ -61,7 +61,7 @@ export default function Contact() {
           <Reveal>
             {status === "success" ? (
               <Card className="flex flex-col items-start gap-5">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-success/12 text-success">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success">
                   <Icon name="checkCircle" size={34} />
                 </span>
                 <h2 className="font-display text-h2 font-500">Thank you — your note is on its way</h2>

@@ -95,7 +95,7 @@ export default function Consultations() {
         {booked ? (
           <Reveal className="mt-12">
             <Card className="mx-auto max-w-prose text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/12 text-success">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success">
                 <Icon name="checkCircle" size={34} />
               </span>
               <h3 className="mt-6 font-display text-h2 font-500">Your session is booked</h3>
@@ -258,8 +258,9 @@ export default function Consultations() {
       </Section>
 
       <Section pad="tight">
-        <Alert tone="info" title="Free or paid?">
-          Session pricing is shown as <strong>[pricing placeholder]</strong> while it's being finalised. Either
+        <Alert tone="info" title="What sessions cost">
+          The <strong>intro chat is free</strong> — a no-pressure way to meet us. Pricing for the guided and
+          family sessions is shown as <strong>[pricing placeholder]</strong> while it's being finalised. Either
           way, it's a guided, educational conversation — never a personal legal or financial recommendation.
         </Alert>
       </Section>

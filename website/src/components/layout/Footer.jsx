@@ -12,6 +12,7 @@ const cols = [
     links: [
       { to: "/webinars", label: "Free webinars" },
       { to: "/estate-planning", label: "Estate planning basics" },
+      { to: "/products", label: "Browse products" },
       { to: "/get-started", label: "Where to start" },
     ],
   },
@@ -41,7 +42,7 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <Logo variant="white" />
             <p className="measure text-body text-cream-100/75">
-              Estate planning explained in plain English — so your family can learn first, then decide.
+              Estate planning explained in clear, everyday words — so your family can learn first, then decide.
               Learn in a free webinar, or talk it through with a real person.
             </p>
             <p className="text-small text-cream-100/60">

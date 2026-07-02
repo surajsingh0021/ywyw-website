@@ -13,7 +13,7 @@ import Icon from "./Icon";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-md font-sans font-700 text-button " +
-  "min-h-11 transition-colors duration-brand ease-brand select-none cursor-pointer " +
+  "min-h-11 transition duration-brand ease-brand select-none cursor-pointer " +
   "disabled:cursor-not-allowed disabled:opacity-100";
 
 const sizes = {
@@ -69,9 +69,17 @@ export default function Button({
   const reduce = useReducedMotion();
   const isDisabled = disabled || loading;
 
-  const cls = [base, sizes[size], variants[variant], fullWidth ? "w-full" : "", className].join(" ");
+  const cls = [
+    base,
+    sizes[size],
+    variants[variant],
+    // Warm hover lift shadow comes from the theme's shadow token (never a hard-coded rgba).
+    isDisabled ? "" : "hover:shadow-md",
+    fullWidth ? "w-full" : "",
+    className,
+  ].join(" ");
 
-  const hoverAnim = reduce || isDisabled ? undefined : { y: -2, boxShadow: "0 12px 34px rgba(58,46,34,.16)" };
+  const hoverAnim = reduce || isDisabled ? undefined : { y: -2 };
   const tapAnim = reduce || isDisabled ? undefined : { y: 0 };
 
   const inner = (

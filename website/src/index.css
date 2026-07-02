@@ -5,12 +5,102 @@
 /*
   YWYW global base.
   Warm cream canvas, Nunito Sans body, Fraunces headlines, always-visible focus.
-  Tokens come from tailwind.config.js (canonical: BRAND_GUIDELINES.html).
+  Token NAMES live in tailwind.config.js; token VALUES live here as CSS variables (RGB triplets)
+  so the entire system swaps between the light theme and the "warm dusk" dark theme.
+  Canonical light values: BRAND_GUIDELINES.html. Dark values: warm browns + creams — never cold grey.
 */
 
 @layer base {
   :root {
-    color-scheme: light; /* never dark mode — brand rule */
+    color-scheme: light;
+
+    /* ---- Light theme (warm cream) ---- */
+    --c-bg: 251 246 236; /* #FBF6EC */
+    --c-surface: 255 255 255; /* #FFFFFF */
+    --c-surface-alt: 246 239 224; /* #F6EFE0 */
+    --c-ink: 58 46 34; /* #3A2E22 */
+    --c-muted: 106 90 71; /* #6A5A47 — AA on cream */
+    --c-line: 233 223 203; /* #E9DFCB */
+    --c-primary: 47 110 143; /* #2F6E8F */
+    --c-primary-hover: 192 123 63; /* #C07B3F — the signature blue→clay */
+    --c-primary-active: 37 90 117; /* #255A75 */
+    --c-primary-ink: 255 255 255; /* text on primary */
+    --c-secondary: 110 156 126; /* #6E9C7E */
+    --c-accent: 192 123 63; /* #C07B3F clay */
+    --c-accent-deep: 154 90 32; /* #9A5A20 — darker clay so 14px labels pass AA on cream */
+    --c-success: 78 138 91; /* #4E8A5B */
+    --c-warning: 201 138 43; /* #C98A2B */
+    --c-error: 180 84 62; /* #B4543E */
+    --c-info: 62 124 168; /* #3E7CA8 */
+    --c-disabled: 207 198 181; /* #CFC6B5 */
+    --c-overlay: 40 26 12; /* #281A0C — scrims over imagery */
+
+    /* Neutral ramp (light) */
+    --c-cream-50: 251 246 236;
+    --c-cream-100: 246 239 224;
+    --c-sand-200: 233 223 203;
+    --c-sand-300: 216 203 176;
+    --c-taupe-400: 182 167 136;
+    --c-taupe-500: 138 122 102;
+    --c-bark-600: 106 90 71;
+    --c-bark-700: 76 64 49;
+    --c-bark-800: 58 46 34;
+    --c-bark-900: 36 27 18;
+
+    /* Warm layered shadows — afternoon light, never cold grey */
+    --shadow-soft: 0 6px 18px rgb(58 46 34 / .08);
+    --shadow-warm: 0 1px 2px rgb(58 46 34 / .05), 0 10px 28px rgb(58 46 34 / .09);
+    --shadow-warm-lg: 0 2px 6px rgb(58 46 34 / .06), 0 22px 50px rgb(58 46 34 / .14);
+    --shadow-warm-xl: 0 4px 10px rgb(58 46 34 / .07), 0 36px 72px rgb(58 46 34 / .18);
+    --shadow-md: 0 12px 34px rgb(58 46 34 / .12);
+    --shadow-lift: 0 16px 40px rgb(58 46 34 / .16);
+    --shadow-hover: 0 4px 10px rgb(58 46 34 / .07), 0 28px 56px rgb(58 46 34 / .16);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* ---- Dark theme: "warm dusk" — deep warm browns + creams, calm editorial ---- */
+    --c-bg: 36 27 18; /* #241B12 */
+    --c-surface: 51 40 29; /* #33281D */
+    --c-surface-alt: 63 50 38; /* #3F3226 */
+    --c-ink: 251 246 236; /* #FBF6EC */
+    --c-muted: 199 183 158; /* #C7B79E */
+    --c-line: 76 64 49; /* #4C4031 */
+    --c-primary: 111 176 208; /* #6FB0D0 — lifted blue for contrast */
+    --c-primary-hover: 208 138 78; /* #D08A4E — lifted clay */
+    --c-primary-active: 92 157 191; /* #5C9DBF */
+    --c-primary-ink: 36 27 18; /* dark ink on the lifted blue (AA) */
+    --c-secondary: 134 179 148; /* #86B394 */
+    --c-accent: 208 138 78; /* #D08A4E */
+    --c-accent-deep: 208 138 78; /* lifted clay already passes on warm dusk */
+    --c-success: 111 179 126; /* #6FB37E */
+    --c-warning: 224 169 74; /* #E0A94A */
+    --c-error: 208 113 90; /* #D0715A */
+    --c-info: 111 176 208; /* #6FB0D0 */
+    --c-disabled: 106 90 71; /* muted warm brown */
+    --c-overlay: 16 10 5; /* deeper warm scrim */
+
+    /* Neutral ramp (dark): text steps lighten, band steps deepen — still warm */
+    --c-cream-50: 251 246 236; /* stays the light voice on dark bands */
+    --c-cream-100: 246 239 224;
+    --c-sand-200: 76 64 49; /* hairline-ish decoration flips dark */
+    --c-sand-300: 96 80 61;
+    --c-taupe-400: 138 122 102;
+    --c-taupe-500: 182 167 136;
+    --c-bark-600: 199 183 158; /* secondary text lightens */
+    --c-bark-700: 216 203 176;
+    --c-bark-800: 27 20 13; /* dark bands sit deeper than the page */
+    --c-bark-900: 20 15 9;
+
+    /* Deeper warm-black shadows for dusk */
+    --shadow-soft: 0 6px 18px rgb(0 0 0 / .35);
+    --shadow-warm: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px rgb(0 0 0 / .38);
+    --shadow-warm-lg: 0 2px 6px rgb(0 0 0 / .32), 0 22px 50px rgb(0 0 0 / .45);
+    --shadow-warm-xl: 0 4px 10px rgb(0 0 0 / .35), 0 36px 72px rgb(0 0 0 / .5);
+    --shadow-md: 0 12px 34px rgb(0 0 0 / .4);
+    --shadow-lift: 0 16px 40px rgb(0 0 0 / .45);
+    --shadow-hover: 0 4px 10px rgb(0 0 0 / .35), 0 28px 56px rgb(0 0 0 / .45);
   }
 
   html {
@@ -20,6 +110,24 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+  }
+
+  /* Smooth theme swap on the brand ease. Applied only while .theme-anim is set
+     (added briefly by the toggle) so normal interactions aren't globally slowed. */
+  html.theme-anim,
+  html.theme-anim * {
+    transition:
+      background-color 340ms cubic-bezier(.22, .61, .36, 1),
+      border-color 340ms cubic-bezier(.22, .61, .36, 1),
+      color 340ms cubic-bezier(.22, .61, .36, 1),
+      fill 340ms cubic-bezier(.22, .61, .36, 1),
+      box-shadow 340ms cubic-bezier(.22, .61, .36, 1) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html.theme-anim,
+    html.theme-anim * {
+      transition: none !important;
     }
   }
 
@@ -41,7 +149,7 @@
 
   /* Always-visible, brand-coloured focus ring for keyboard users (45+ depend on it). */
   :focus-visible {
-    outline: 3px solid rgba(47, 110, 143, 0.55);
+    outline: 3px solid rgb(var(--c-primary) / 0.6);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -52,15 +160,17 @@
   }
 
   ::selection {
-    background: #c07b3f33;
-    color: #3a2e22;
+    background: rgb(var(--c-accent) / 0.25);
+    color: rgb(var(--c-ink));
   }
 }
 
 @layer components {
-  /* Constrained content column used across pages. */
+  /* The shared page column: full-viewport width with generous responsive side padding,
+     capped only on ultra-wide screens. Expansive and edge-aware, never a narrow box —
+     running text stays readable via .measure / max-w-readable inside. */
   .container-ywyw {
-    @apply mx-auto w-full max-w-content px-6 md:px-12;
+    @apply mx-auto w-full max-w-content px-6 md:px-10 lg:px-16 xl:px-24;
   }
 
   /* Readable text measure (60–72 chars) for editorial copy. */
@@ -71,7 +181,7 @@
   /* Tiny all-caps label (only place all-caps is allowed, with tracking). */
   /* Clay eyebrow with a short rule for editorial structure. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-sans text-small font-700 uppercase tracking-[0.14em] text-accent;
+    @apply inline-flex items-center gap-2 font-sans text-small font-700 uppercase tracking-[0.14em] text-accent-deep;
   }
   .eyebrow::before {
     content: "";
@@ -83,9 +193,10 @@
 
   /* Warm clay highlighter behind ONE key phrase per section (the 10% accent). */
   .clay-mark {
-    background-image: linear-gradient(transparent 58%, rgba(192, 123, 63, 0.26) 58%, rgba(192, 123, 63, 0.26) 94%, transparent 94%);
+    background-image: linear-gradient(transparent 58%, rgb(var(--c-accent) / 0.26) 58%, rgb(var(--c-accent) / 0.26) 94%, transparent 94%);
     padding: 0 0.06em;
     color: inherit;
+    background-color: transparent;
   }
 
   /* Hand-feel clay underline for links/phrases. */
@@ -95,18 +206,19 @@
 }
 
 @layer utilities {
-  /* Whisper-quiet paper grain + soft warm wash for cream sections (never a flat slab). */
+  /* Whisper-quiet paper grain + soft warm wash for cream sections (never a flat slab).
+     Theme-aware: same recipe over the theme's background token. */
   .bg-paper {
-    background-color: #fbf6ec;
+    background-color: rgb(var(--c-bg));
     background-image:
-      radial-gradient(120% 80% at 100% 0%, rgba(192, 123, 63, 0.05) 0%, rgba(192, 123, 63, 0) 55%),
-      radial-gradient(100% 70% at 0% 100%, rgba(110, 156, 126, 0.05) 0%, rgba(110, 156, 126, 0) 55%),
+      radial-gradient(120% 80% at 100% 0%, rgb(var(--c-accent) / 0.05) 0%, rgb(var(--c-accent) / 0) 55%),
+      radial-gradient(100% 70% at 0% 100%, rgb(var(--c-secondary) / 0.05) 0%, rgb(var(--c-secondary) / 0) 55%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
   .bg-paper-alt {
-    background-color: #f6efe0;
+    background-color: rgb(var(--c-surface-alt));
     background-image:
-      radial-gradient(110% 75% at 0% 0%, rgba(192, 123, 63, 0.06) 0%, rgba(192, 123, 63, 0) 55%),
+      radial-gradient(110% 75% at 0% 0%, rgb(var(--c-accent) / 0.06) 0%, rgb(var(--c-accent) / 0) 55%),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   }
 

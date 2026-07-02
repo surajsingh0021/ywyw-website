@@ -8,8 +8,8 @@ const scenes = {
   // Multigenerational silhouette at home, warm window light.
   family: (
     <g>
-      <circle cx="120" cy="120" r="46" fill="#C07B3F" opacity="0.28" />
-      <g stroke="#3A2E22" strokeOpacity="0.35" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="120" cy="120" r="46" style={{ fill: "rgb(var(--c-accent))" }} opacity="0.28" />
+      <g style={{ stroke: "rgb(var(--c-ink))" }} strokeOpacity="0.35" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="150" cy="150" r="14" />
         <path d="M132 210c0-16 8-26 18-26s18 10 18 26" />
         <circle cx="196" cy="158" r="11" />
@@ -21,27 +21,27 @@ const scenes = {
   ),
   // Home + heart motif.
   home: (
-    <g stroke="#2F6E8F" strokeOpacity="0.4" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <g style={{ stroke: "rgb(var(--c-primary))" }} strokeOpacity="0.4" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d="M120 175l65-46 65 46" />
       <path d="M138 165v55h94v-55" />
       <path d="M168 220v-32h34v32" />
-      <path d="M185 96c6-8 22-6 22 6 0 8-11 15-22 22-11-7-22-14-22-22 0-12 16-14 22-6z" stroke="#C07B3F" strokeOpacity="0.5" />
+      <path d="M185 96c6-8 22-6 22 6 0 8-11 15-22 22-11-7-22-14-22-22 0-12 16-14 22-6z" style={{ stroke: "rgb(var(--c-accent))" }} strokeOpacity="0.5" />
     </g>
   ),
   // Hands / conversation.
   hands: (
-    <g stroke="#6E9C7E" strokeOpacity="0.5" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <g style={{ stroke: "rgb(var(--c-secondary))" }} strokeOpacity="0.5" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d="M120 150c14-10 30-10 46 0l20 14" />
       <path d="M254 150c-14-10-30-10-46 0l-20 14" />
-      <path d="M150 178c12 14 56 14 70 0" stroke="#C07B3F" strokeOpacity="0.45" />
+      <path d="M150 178c12 14 56 14 70 0" style={{ stroke: "rgb(var(--c-accent))" }} strokeOpacity="0.45" />
     </g>
   ),
   // Calm document / plan motif.
   plan: (
-    <g stroke="#2F6E8F" strokeOpacity="0.4" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <g style={{ stroke: "rgb(var(--c-primary))" }} strokeOpacity="0.4" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
       <rect x="150" y="96" width="86" height="116" rx="8" />
       <path d="M166 124h54M166 144h54M166 164h40" />
-      <path d="M150 188l16 16 30-32" stroke="#6E9C7E" strokeOpacity="0.55" />
+      <path d="M150 188l16 16 30-32" style={{ stroke: "rgb(var(--c-secondary))" }} strokeOpacity="0.55" />
     </g>
   ),
 };
@@ -54,18 +54,21 @@ export default function WarmImage({
   rounded = "rounded-lg",
   children,
 }) {
+  // Same rule as Img: don't fight a caller-supplied position utility.
+  const positioned = /\b(absolute|fixed|sticky)\b/.test(className);
   return (
-    <div className={["relative overflow-hidden", rounded, className].join(" ")}>
+    <div className={[positioned ? "" : "relative", "overflow-hidden", rounded, className].join(" ")}>
       <svg viewBox="0 0 370 280" className="h-full w-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`[${caption}]`}>
         <defs>
+          {/* Theme-aware stops: warm cream in light, warm dusk surfaces in dark. */}
           <linearGradient id={`warm-${scene}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#F6EFE0" />
-            <stop offset="0.55" stopColor="#FBF6EC" />
-            <stop offset="1" stopColor="#E9DFCB" />
+            <stop offset="0" style={{ stopColor: "rgb(var(--c-surface-alt))" }} />
+            <stop offset="0.55" style={{ stopColor: "rgb(var(--c-bg))" }} />
+            <stop offset="1" style={{ stopColor: "rgb(var(--c-sand-200))" }} />
           </linearGradient>
           <radialGradient id={`glow-${scene}`} cx="0.7" cy="0.25" r="0.8">
-            <stop offset="0" stopColor="#C07B3F" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#C07B3F" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: "rgb(var(--c-accent))" }} stopOpacity="0.22" />
+            <stop offset="1" style={{ stopColor: "rgb(var(--c-accent))" }} stopOpacity="0" />
           </radialGradient>
         </defs>
         <rect width="370" height="280" fill={`url(#warm-${scene})`} />

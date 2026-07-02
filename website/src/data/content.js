@@ -1,6 +1,7 @@
 /*
-  Shared editorial content — copy written in the YWYW voice (plain English, 8th-grade, warm).
+  Shared editorial content — copy written in the YWYW voice (clear, everyday words; 8th-grade; warm).
   No advice, no urgency, no invented stats. Placeholders are clearly labelled.
+  Note: the literal phrase "plain English" is retired from visible copy — the style stays, the words go.
 */
 
 // The four-step journey (Master Context §5).
@@ -10,27 +11,35 @@ export const steps = [
     n: "01",
     title: "Learn",
     icon: "book",
-    body: "Join a free webinar and hear estate planning explained in plain English. No commitment, no pressure.",
+    to: "/webinars",
+    linkLabel: "Browse free webinars",
+    body: "Join a free webinar and hear estate planning explained in clear, everyday words. No commitment, no pressure.",
   },
   {
     id: "choose",
     n: "02",
     title: "Choose",
     icon: "compass",
+    to: "/estate-planning",
+    linkLabel: "Explore your path",
     body: "When you're ready, pick the option that fits your family — a will, a trust, or a full estate plan.",
   },
   {
     id: "buy",
     n: "03",
     title: "Buy",
-    icon: "shield",
-    body: "A clear, transparent checkout. No surprise fees, no four-figure attorney bill waiting at the end.",
+    icon: "tag",
+    to: "/products",
+    linkLabel: "See the packages",
+    body: "Browse clearly priced packages and check out when it suits you. No surprise fees, no four-figure attorney bill.",
   },
   {
     id: "complete",
-    n: "complete",
+    n: "04",
     title: "Complete",
     icon: "checkCircle",
+    to: "/myconsultation",
+    linkLabel: "How the session works",
     body: "Finish in one guided session — a real person walks you through every screen, start to done.",
   },
 ];
@@ -47,7 +56,7 @@ export const planTypes = [
     id: "trust",
     title: "A trust",
     icon: "shield",
-    body: "A way some families hold and pass on what they own. Our webinar explains the difference between a will and a trust, plainly.",
+    body: "A way some families hold and pass on what they own. Our webinar explains the difference between a will and a trust, simply.",
   },
   {
     id: "estate",
@@ -64,7 +73,7 @@ export const segments = [
     title: "New families",
     icon: "heart",
     trigger: "A new baby at home",
-    concern: "“Who would raise our kids if we couldn't?” We start with guardianship, in plain words.",
+    concern: "“Who would raise our kids if we couldn't?” We start with guardianship, in everyday words.",
   },
   {
     id: "movers",
@@ -97,7 +106,7 @@ export const differentiators = [
     body: "Every path starts with learning — a free webinar — not a sales pitch. You decide what's next once it makes sense.",
   },
   {
-    title: "Plain English, never legalese",
+    title: "Clear words, never legalese",
     icon: "compass",
     body: "If a lawyer would say it, we rewrite it. We're the calm friend who already did the homework.",
   },
@@ -113,15 +122,19 @@ export const differentiators = [
   },
 ];
 
-// Homepage FAQ (AEO-friendly, plain English).
+// Homepage FAQ (AEO-friendly, jargon-free answers).
 export const faqs = [
   {
     q: "Is YWYW a law firm?",
-    a: "No. YWYW is an educational service. We explain estate planning in plain English and guide you to the right next step — usually a free webinar or a 1-on-1 session. We don't give legal, tax, or investment advice.",
+    a: "No. YWYW is an educational service. We explain estate planning in clear, everyday words and guide you to the right next step — a free webinar, a 1-on-1 session, or a package you choose yourself. We don't give legal, tax, or investment advice.",
   },
   {
     q: "Do I have to pay to learn?",
     a: "No. Our webinars are free. They're where most families start. You only choose a plan later if and when it feels right for you.",
+  },
+  {
+    q: "Can I buy a package without attending a webinar first?",
+    a: "Yes. Packages are open to everyone, and every price is listed plainly on the Browse Products page. Webinars are encouraged because they make the choice easier — but they're never required.",
   },
   {
     q: "Will someone tell me which plan I should get?",
@@ -142,10 +155,12 @@ export const faqs = [
 ];
 
 // Estate-planning hub topics (educational explainers).
+// Each topic links out to its matching package (self-selected, never recommended to an individual).
 export const estateTopics = [
   {
     id: "wills",
-    title: "Wills, in plain English",
+    title: "Wills, explained simply",
+    shortLabel: "Wills",
     icon: "scroll",
     summary: "What a will is, what it can cover, and the words you'll hear along the way.",
     points: [
@@ -153,23 +168,29 @@ export const estateTopics = [
       "It can also name a guardian for your children.",
       "We explain how it works — we never tell you whether you need one.",
     ],
-    webinar: "Wills 101: what a will does, in plain English",
+    webinar: "Wills 101: what a will actually does",
+    webinarTopic: "wills",
+    productId: "essential-will",
   },
   {
     id: "trusts",
     title: "Trusts, without the jargon",
+    shortLabel: "Trusts",
     icon: "shield",
     summary: "Trustee, beneficiary, grantor — the vocabulary, translated.",
     points: [
       "A trust is one way families hold and pass on what they own.",
-      "There are different kinds; our webinar compares them plainly.",
+      "There are different kinds; our webinar compares them simply.",
       "Educational only — we won't say a trust is right for you.",
     ],
     webinar: "Trust basics: the words behind the document",
+    webinarTopic: "trusts",
+    productId: "family-trust",
   },
   {
     id: "guardianship",
     title: "Guardianship for your kids",
+    shortLabel: "Guardianship",
     icon: "heart",
     summary: "How families decide who would raise their children, and how to write it down.",
     points: [
@@ -178,10 +199,13 @@ export const estateTopics = [
       "We walk through how the choice gets recorded.",
     ],
     webinar: "Guardianship: who raises your kids if you can't",
+    webinarTopic: "guardianship",
+    productId: "essential-will",
   },
   {
     id: "probate",
     title: "Avoiding probate",
+    shortLabel: "Probate",
     icon: "compass",
     summary: "What 'probate' means and why families ask how to avoid it.",
     points: [
@@ -190,6 +214,38 @@ export const estateTopics = [
       "We explain the idea — the choices stay yours.",
     ],
     webinar: "Avoiding probate: what it is and why families ask",
+    webinarTopic: "probate",
+    productId: "foundation-estate",
+  },
+  {
+    id: "healthcare",
+    title: "Health care documents",
+    shortLabel: "Health care",
+    icon: "heart",
+    summary: "The papers that record your medical wishes and name who may speak for you.",
+    points: [
+      "A health care directive writes down your medical wishes in advance.",
+      "A health care power of attorney names who may speak with doctors for you.",
+      "We explain both calmly — what they do, and the words inside them.",
+    ],
+    webinar: "Health care documents, calmly explained",
+    webinarTopic: "healthcare",
+    productId: "healthcare-directives",
+  },
+  {
+    id: "poa",
+    title: "Financial power of attorney",
+    shortLabel: "Financial POA",
+    icon: "creditCard",
+    summary: "Naming someone you trust to handle money matters if you ever couldn't.",
+    points: [
+      "A financial power of attorney lets someone you choose act on money matters.",
+      "You decide how much they can do, and when it starts.",
+      "We translate the terms — agent, principal, durable — into everyday words.",
+    ],
+    webinar: "Financial power of attorney: what it covers",
+    webinarTopic: "poa",
+    productId: "financial-power",
   },
 ];
 
@@ -223,14 +279,14 @@ export const startPaths = [
     label: "Life just changed (home, marriage)",
     icon: "home",
     note: "We'll help you understand what to line up with your new chapter.",
-    webinar: "Wills 101: what a will does, in plain English",
+    webinar: "Wills 101: what a will actually does",
   },
   {
     id: "been-meaning",
     label: "I've been meaning to do this",
     icon: "compass",
     note: "A calm Wills 101 webinar is a gentle place to begin.",
-    webinar: "Wills 101: what a will does, in plain English",
+    webinar: "Wills 101: what a will actually does",
   },
   {
     id: "legacy",
@@ -248,13 +304,14 @@ export const startPaths = [
   },
 ];
 
-// Consultation session types (pricing intentionally a placeholder — open decision).
+// Consultation session types. The intro chat is free (no pressure to start);
+// other pricing stays a labelled placeholder until finance confirms.
 export const consultTypes = [
   {
     id: "intro",
     title: "Intro chat",
     durationMin: 20,
-    price: "[pricing placeholder]",
+    price: "Free",
     body: "A relaxed first conversation to answer your questions and point you to the right webinar or next step.",
   },
   {
@@ -267,7 +324,7 @@ export const consultTypes = [
   {
     id: "family",
     title: "Family session",
-    durationMin: 60,
+    durationMin: 45,
     price: "[pricing placeholder]",
     body: "Bring the people involved. We'll go at a calm pace so everyone understands the plan together.",
   },

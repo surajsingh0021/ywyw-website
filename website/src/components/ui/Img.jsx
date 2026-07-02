@@ -18,11 +18,17 @@ export default function Img({
   shadow = "shadow-warm",
   scrim = false, // warm bottom gradient when text sits over the image
   tint = true, // subtle warm unifying tint
+  eager = false, // hero imagery loads immediately
   children,
   ...rest
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+
+  // Callers may position the image themselves (e.g. "absolute inset-0" for full-bleed
+  // sections). Only add our own "relative" when they haven't — two position utilities
+  // on one element let the stylesheet order win and break full-bleed layouts.
+  const positioned = /\b(absolute|fixed|sticky)\b/.test(className);
 
   if (failed || !src) {
     return (
@@ -33,13 +39,13 @@ export default function Img({
   }
 
   return (
-    <figure className={["relative overflow-hidden", rounded, shadow, className].join(" ")} {...rest}>
+    <figure className={[positioned ? "" : "relative", "overflow-hidden", rounded, shadow, className].join(" ")} {...rest}>
       {/* Soft cream placeholder while the photo decodes — no empty white flash. */}
       {!loaded && <span className="absolute inset-0 bg-surface-alt motion-safe:animate-pulse" aria-hidden="true" />}
       <img
         src={src}
         alt={alt}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
@@ -49,11 +55,19 @@ export default function Img({
           imgClassName,
         ].join(" ")}
       />
-      {/* Gentle warm tint to unify imagery with the brand. */}
-      {tint && <span className="pointer-events-none absolute inset-0 bg-accent/[0.06] mix-blend-multiply" aria-hidden="true" />}
-      {/* Warm bottom scrim for legibility when text sits over the photo. */}
+      {/* Gentle warm tint to unify imagery with the brand — a touch stronger in dark so photos don't glare. */}
+      {tint && (
+        <span
+          className="pointer-events-none absolute inset-0 bg-accent/[0.06] mix-blend-multiply dark:bg-overlay/25"
+          aria-hidden="true"
+        />
+      )}
+      {/* Warm bottom scrim for legibility when text sits over the photo (deeper in dark). */}
       {scrim && (
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-overlay/70 via-overlay/20 to-transparent" aria-hidden="true" />
+        <span
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-overlay/70 via-overlay/20 to-transparent dark:from-overlay/85 dark:via-overlay/35"
+          aria-hidden="true"
+        />
       )}
       {children && <div className="absolute inset-0">{children}</div>}
     </figure>

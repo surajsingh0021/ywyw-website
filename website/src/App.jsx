@@ -4,6 +4,9 @@ import Home from "./pages/Home";
 import Webinars from "./pages/Webinars";
 import Consultations from "./pages/Consultations";
 import EstatePlanning from "./pages/EstatePlanning";
+import LearningPath from "./pages/LearningPath";
+import Products from "./pages/Products";
+import ProductDetail from "./pages/ProductDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import SignIn from "./pages/SignIn";
@@ -18,6 +21,9 @@ export default function App() {
         <Route path="/webinars" element={<Webinars />} />
         <Route path="/myconsultation" element={<Consultations />} />
         <Route path="/estate-planning" element={<EstatePlanning />} />
+        <Route path="/estate-planning/path/:pathId" element={<LearningPath />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/products/:productId" element={<ProductDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/signin" element={<SignIn />} />

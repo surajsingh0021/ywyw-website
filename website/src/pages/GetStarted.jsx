@@ -47,7 +47,7 @@ export default function GetStarted() {
                     <span
                       className={[
                         "flex h-14 w-14 shrink-0 items-center justify-center rounded-lg shadow-soft ring-1 ring-inset transition-colors duration-brand ease-brand",
-                        active ? "bg-primary text-primary-ink ring-primary/20" : "bg-secondary/16 text-secondary ring-secondary/20",
+                        active ? "bg-primary text-primary-ink ring-primary/20" : "bg-secondary/15 text-secondary ring-secondary/20",
                       ].join(" ")}
                     >
                       <Icon name={p.icon} size={28} strokeWidth={1.8} />
@@ -101,10 +101,7 @@ export default function GetStarted() {
                           Or talk to a real person
                         </Button>
                       </div>
-                      <p className="flex items-center gap-2 text-small text-bark-600">
-                        <Icon name="shield" size={16} className="text-secondary" />
-                        Educational service, not a law firm. No pressure to do anything next.
-                      </p>
+                      <p className="text-small text-bark-600">No pressure to do anything next.</p>
                     </Card>
                   </motion.div>
                 ) : (

@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+website/node_modules/
+
+# Build output
+dist/
+website/dist/
+
+# Vite cache
+.vite/
+website/.vite/
+
+# OS files
+.DS_Store

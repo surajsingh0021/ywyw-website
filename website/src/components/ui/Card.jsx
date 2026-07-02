@@ -15,7 +15,8 @@ export default function Card({
   const reduce = useReducedMotion();
   const cls = [
     "bg-surface rounded-lg shadow-warm border border-line/70 p-6 md:p-8",
-    interactive ? "cursor-pointer" : "",
+    // Hover shadow via the theme token so it deepens correctly in dark.
+    interactive ? "cursor-pointer transition duration-brand ease-brand hover:shadow-[var(--shadow-hover)]" : "",
     className,
   ].join(" ");
 
@@ -24,7 +25,7 @@ export default function Card({
     return (
       <MotionTag
         className={cls}
-        whileHover={reduce ? undefined : { y: -4, boxShadow: "0 4px 10px rgba(58,46,34,.07), 0 28px 56px rgba(58,46,34,.16)" }}
+        whileHover={reduce ? undefined : { y: -4 }}
         transition={brandTransition}
         {...rest}
       >

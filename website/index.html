@@ -9,8 +9,20 @@
     <meta name="theme-color" content="#FBF6EC" />
     <meta
       name="description"
-      content="YWYW — Your Will, Your Way. Learn estate planning in plain English, then decide. No pressure. Educational service, not a law firm."
+      content="YWYW — Your Will, Your Way. Learn estate planning in clear, everyday words, then decide. No pressure. Educational service, not a law firm."
     />
+    <!-- Theme bootstrap: LIGHT is the brand default for everyone; only an explicit,
+         saved choice switches to dark. Applied before first paint — no flash. -->
+    <script>
+      (function () {
+        try {
+          var dark = localStorage.getItem("ywyw-theme") === "dark";
+          if (dark) document.documentElement.classList.add("dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#241B12" : "#FBF6EC");
+        } catch (e) {}
+      })();
+    </script>
     <!-- Fonts: Fraunces (display) + Nunito Sans (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
