@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  YWYW global base.
+  Warm cream canvas, Nunito Sans body, Fraunces headlines, always-visible focus.
+  Tokens come from tailwind.config.js (canonical: BRAND_GUIDELINES.html).
+*/
+
+@layer base {
+  :root {
+    color-scheme: light; /* never dark mode — brand rule */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans text-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  h4, h5, h6 {
+    @apply font-sans text-ink;
+    font-weight: 700;
+  }
+
+  /* Always-visible, brand-coloured focus ring for keyboard users (45+ depend on it). */
+  :focus-visible {
+    outline: 3px solid rgba(47, 110, 143, 0.55);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Don't show the ring on mouse click, only keyboard. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background: #c07b3f33;
+    color: #3a2e22;
+  }
+}
+
+@layer components {
+  /* Constrained content column used across pages. */
+  .container-ywyw {
+    @apply mx-auto w-full max-w-content px-6 md:px-12;
+  }
+
+  /* Readable text measure (60–72 chars) for editorial copy. */
+  .measure {
+    max-width: 65ch;
+  }
+
+  /* Tiny all-caps label (only place all-caps is allowed, with tracking). */
+  /* Clay eyebrow with a short rule for editorial structure. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-sans text-small font-700 uppercase tracking-[0.14em] text-accent;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-accent/55;
+  }
+  .eyebrow.eyebrow--plain::before {
+    display: none;
+  }
+
+  /* Warm clay highlighter behind ONE key phrase per section (the 10% accent). */
+  .clay-mark {
+    background-image: linear-gradient(transparent 58%, rgba(192, 123, 63, 0.26) 58%, rgba(192, 123, 63, 0.26) 94%, transparent 94%);
+    padding: 0 0.06em;
+    color: inherit;
+  }
+
+  /* Hand-feel clay underline for links/phrases. */
+  .clay-underline {
+    @apply underline decoration-accent/70 decoration-2 underline-offset-4;
+  }
+}
+
+@layer utilities {
+  /* Whisper-quiet paper grain + soft warm wash for cream sections (never a flat slab). */
+  .bg-paper {
+    background-color: #fbf6ec;
+    background-image:
+      radial-gradient(120% 80% at 100% 0%, rgba(192, 123, 63, 0.05) 0%, rgba(192, 123, 63, 0) 55%),
+      radial-gradient(100% 70% at 0% 100%, rgba(110, 156, 126, 0.05) 0%, rgba(110, 156, 126, 0) 55%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  .bg-paper-alt {
+    background-color: #f6efe0;
+    background-image:
+      radial-gradient(110% 75% at 0% 0%, rgba(192, 123, 63, 0.06) 0%, rgba(192, 123, 63, 0) 55%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .font-400 { font-weight: 400; }
+  .font-500 { font-weight: 500; }
+  .font-600 { font-weight: 600; }
+  .font-700 { font-weight: 700; }
+  .font-800 { font-weight: 800; }
+
+  /* Skip-to-content link helper. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
